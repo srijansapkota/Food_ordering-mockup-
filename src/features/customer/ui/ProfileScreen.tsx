@@ -1,35 +1,35 @@
 import { useState } from "react";
-import { Text, View, Pressable, ScrollView, Image, ActivityIndicator, KeyboardAvoidingView, Platform } from "react-native";
+import { Text, View, Pressable, ScrollView, Image, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { User } from "lucide-react-native";
 import {  router } from "expo-router";
-import { useProfileScreen } from "@/hooks/useProfileScreen";
-import useAuthStore from "@/store/useAuthStore";
-import { useOrderInfo } from "@/hooks/useOrderInfo";
-import { useEditProfile } from "@/hooks/useEditProfile";
-import { EditProfileButton } from "@/components/EditProfile/EditProfileButton";
-import { EditProfileModal } from "@/components/EditProfile/EditProfileModal";
+import { useMyProfile } from "@/common/api/useMyProfile";
+import { useLogout } from "@/common/api/useLogout";
+import { useOrderStatusCounts } from "@/features/customer/hooks/useOrderStatusCounts";
+import { useEditProfile } from "@/features/customer/hooks/useEditProfile";
+import { EditProfileButton } from "@/features/customer/ui/EditProfileButton";
+import { EditProfileModal } from "@/features/customer/ui/EditProfileModal";
 
 
 
 const ProfileScreen = () => {
-  const user = useAuthStore.getState().user;
-  const u_id = user?.uid
   const [notificationsOn, setNotificationsOn] = useState(true);
-  const { name, address, phoneno, loading, applyLocalUpdate } = useProfileScreen()
-  const { delivered, pending, cancelled, error } = useOrderInfo(u_id);
-  const editProfile = useEditProfile(u_id, { name, address, phoneno }, applyLocalUpdate);
-   if (loading) return (
-     <SafeAreaView>
-       <ActivityIndicator size={"large"} />
-     </SafeAreaView>
-   )
+  const { data: profile, isPending } = useMyProfile();
+  const { delivered, pending, cancelled } = useOrderStatusCounts();
+  const editProfile = useEditProfile(profile ?? { name: null, address: null, phoneno: null });
+  const logout = useLogout();
+
+  if (isPending) return (
+    <SafeAreaView>
+      <ActivityIndicator size={"large"} />
+    </SafeAreaView>
+  );
   return (
     <SafeAreaView className="flex-1 bg-white">
       <View className="flex-row items-center justify-between px-5 pt-4 pb-2">
         <View className="flex-row items-center gap-3">
           <Image
-            source={require("../../../assets/images/Icon.webp")}
+            source={require("@/assets/images/Icon.webp")}
             className="w-10 h-10 rounded-xl"
             resizeMode="cover"
           />
@@ -48,8 +48,8 @@ const ProfileScreen = () => {
           <View className="w-24 h-24 rounded-full bg-amber-50 border-2 border-[#895100] items-center justify-center mb-4">
             <User color="#895100" size={40} strokeWidth={1.5} />
           </View>
-          <Text className="text-xl font-bold text-gray-900">{name}</Text>
-          <Text className="text-sm text-gray-500 mt-1">{user?.email}</Text>
+          <Text className="text-xl font-bold text-gray-900">{profile?.name}</Text>
+          <Text className="text-sm text-gray-500 mt-1">{profile?.email}</Text>
         </View>
         <EditProfileModal
           isVisible={editProfile.isVisible}
@@ -74,16 +74,16 @@ const ProfileScreen = () => {
             <View className="flex-row justify-between">
               <View className="flex-1 mr-3">
                 <Text className="text-xs text-gray-500 mb-1">Name</Text>
-                <Text className="text-sm font-medium text-gray-900">{name}</Text>
+                <Text className="text-sm font-medium text-gray-900">{profile?.name}</Text>
               </View>
               <View className="flex-1">
                 <Text className="text-xs text-gray-500 mb-1">Address</Text>
-                <Text className="text-sm font-medium text-gray-900">{address}</Text>
+                <Text className="text-sm font-medium text-gray-900">{profile?.address}</Text>
               </View>
             </View>
             <View>
               <Text className="text-xs text-gray-500 mb-1">Phone no.</Text>
-              <Text className="text-sm font-medium text-gray-900">{phoneno}</Text>
+              <Text className="text-sm font-medium text-gray-900">{profile?.phoneno}</Text>
             </View>
           </View>
         </View>
@@ -140,7 +140,7 @@ const ProfileScreen = () => {
         <View className="px-5 pt-8">
           <Pressable
             className="items-center justify-center rounded-full py-4 bg-[#895100]"
-            onPress={() => useAuthStore.getState().signout()}
+            onPress={logout}
           >
             <Text className="text-white text-base font-bold">Log out</Text>
           </Pressable>
