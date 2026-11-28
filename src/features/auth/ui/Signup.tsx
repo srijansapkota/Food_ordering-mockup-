@@ -1,4 +1,5 @@
-import useAuthStore from '@/store/useAuthStore';
+import { getErrorMessage } from '@/common/api/getErrorMessage';
+import { useSignup } from '@/features/auth/hooks/useAuth';
 import { ArrowRight, Eye, Lock, Mail, User } from 'lucide-react-native';
 import { useState } from 'react';
 import { Image, Pressable, Text, TextInput, ToastAndroid, TouchableOpacity, View } from 'react-native';
@@ -10,27 +11,26 @@ export const Signup = () => {
     email: '',
     password: '',
   });
-  const { signup, isLoading } = useAuthStore();
+  const signup = useSignup();
+  const isLoading = signup.isPending;
 
   const handleChange = (name: string, value: string) => {
     setData({ ...data, [name]: value });
   };
 
-  const clientSignUp = async () => {
+  const clientSignUp = () => {
     if (!data.email || !data.password) {
       ToastAndroid.show('Please fill in all fields', ToastAndroid.SHORT);
       return;
     }
-    try {
-      await signup(data.email, data.password);
-      ToastAndroid.show('Account created!', ToastAndroid.SHORT);
-      router.replace('/(tabs)');
-    } catch (error: any) {
-      const message = error.code === 'auth/email-already-in-use'
-        ? 'Email already in use'
-        : error.message || 'Signup failed. Please try again.';
-      ToastAndroid.show(message, ToastAndroid.LONG);
-    }
+    signup.mutate(
+      { email: data.email.trim(), password: data.password },
+      {
+        onSuccess: () => ToastAndroid.show('Account created!', ToastAndroid.SHORT),
+        onError: (error) =>
+          ToastAndroid.show(getErrorMessage(error, 'Signup failed. Please try again.'), ToastAndroid.LONG),
+      },
+    );
   };
 
   const [showPassword, setShowPassword] = useState(false);
@@ -40,7 +40,7 @@ export const Signup = () => {
       <View className="flex-row items-center justify-between px-5 pt-2">
         <View className="flex-row items-center gap-2">
           <Image
-            source={require('../../../assets/images/Icon.webp')}
+            source={require('@/assets/images/Icon.webp')}
             className="w-8 h-8"
             resizeMode="contain"
           />

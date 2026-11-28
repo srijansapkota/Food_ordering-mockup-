@@ -1,10 +1,3 @@
-import { Signup } from '@/components/Auth/Signup';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import SignupScreen from '@/features/auth/ui/SignupScreen';
 
-export default function SignupScreen() {
-  return (
-    <SafeAreaView className="flex-1 bg-[#FAFAFA]">
-      <Signup />
-    </SafeAreaView>
-  );
-}
+export default SignupScreen;
