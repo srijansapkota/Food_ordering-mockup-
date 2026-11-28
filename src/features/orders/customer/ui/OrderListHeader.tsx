@@ -5,7 +5,7 @@ export const OrderListHeader = () => {
     <View>
       <View className="flex-row items-center px-5 pt-4 pb-2 gap-3">
         <Image
-          source={require("../../../assets/images/Icon.webp")}
+          source={require("@/assets/images/Icon.webp")}
           className="w-10 h-10 rounded-xl"
           resizeMode="cover"
         />
