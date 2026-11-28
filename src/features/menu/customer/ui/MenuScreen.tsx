@@ -1,12 +1,11 @@
-import "../../global.css";
 import { Text, View, FlatList, Pressable, ActivityIndicator, Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useState } from "react";
-import useItemsStore from "@/store/useItemsStore";
-import { useIndexMenu } from "@/hooks/useIndexMenu";
-import { IndexListHeader } from "@/components/ListHeader/IndexListHeader";
-import { showToast } from "@/components/General/Toast";
-import { getMenuImageUrl } from "@/lib/cloudinary";
+import useItemsStore from "@/common/storage/useItemsStore";
+import { useIndexMenu } from "@/features/menu/customer/hooks/useIndexMenu";
+import { IndexListHeader } from "@/features/menu/customer/ui/IndexListHeader";
+import { showToast } from "@/common/ui/Toast";
+import { getMenuImageUrl } from "@/common/api/cloudinary";
 
 export default function App() {
   const { addItem } = useItemsStore();
@@ -22,7 +21,7 @@ return (
     <SafeAreaView className="flex-1 bg-white">
       <FlatList
         data={filteredMenu}
-        keyExtractor={(item) => item.id.toString()}
+        keyExtractor={(item) => item.menuItemId.toString()}
         ListHeaderComponent={
           <IndexListHeader
             selectedId={selectedId}
@@ -35,10 +34,10 @@ return (
         renderItem={({ item }) => {
           const handleAddition = () => {
             addItem({
-              id: item.id,
+              id: item.menuItemId,
               price: item.price,
               title: item.title,
-              category: item.category_id,
+              category: item.categoryId,
               image: item.image
             });
             showToast("Item added to Cart")
