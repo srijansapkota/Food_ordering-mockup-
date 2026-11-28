@@ -1,6 +1,6 @@
 import { Tabs, useFocusEffect } from 'expo-router';
 import { House, ClipboardList, ShoppingCart, User2 } from 'lucide-react-native';
-import useItemsStore from "@/store/useItemsStore";
+import useItemsStore from "@/common/storage/useItemsStore";
 import { Text, View } from 'react-native';
 import { useCallback, useMemo } from 'react';
 import { KeyboardProvider } from 'react-native-keyboard-controller';

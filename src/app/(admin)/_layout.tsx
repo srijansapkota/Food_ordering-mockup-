@@ -1,11 +1,11 @@
-import useAuthStore from '@/store/useAuthStore';
-import { Redirect, Tabs } from 'expo-router';
+import useAuthStore from '@/common/storage/useAuthStore';
+import { Href, Redirect, Tabs } from 'expo-router';
 import { History, Home } from 'lucide-react-native';
 
 export default function AdminLayout() {
   const user = useAuthStore((state) => state.user);
   if (user?.role !== 'admin') {
-    return <Redirect href="/(tabs)" />;
+    return <Redirect href={'/(customer)' as Href} />;
   }
 
   return (
