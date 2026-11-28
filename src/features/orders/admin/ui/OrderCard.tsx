@@ -1,16 +1,18 @@
-import { AdminOrder } from "@/admin/services/adminOrders";
 import { User } from "lucide-react-native";
 import { Text, View } from "react-native";
-import OrderItemRow  from "./OrderItemRow";
+import { AdminOrder } from "@/common/types/types.order";
+import OrderItemRow from "./OrderItemRow";
 
 export default function OrderCard({
   order,
   updatingKey,
+  onApprove,
   onDeliver,
   onCancel,
 }: {
   order: AdminOrder;
   updatingKey: string | null;
+  onApprove: (menuId: number) => void;
   onDeliver: (menuId: number) => void;
   onCancel: (menuId: number) => void;
 }) {
@@ -27,12 +29,13 @@ export default function OrderCard({
       </View>
       {order.items.map((item) => (
         <OrderItemRow
-          key={item.menu_id}
+          key={item.menuItemId}
           item={item}
-          orderId={order.id}
+          orderId={order.orderId}
           updatingKey={updatingKey}
-          onDeliver={() => onDeliver(item.menu_id)}
-          onCancel={() => onCancel(item.menu_id)}
+          onApprove={() => onApprove(item.menuItemId)}
+          onDeliver={() => onDeliver(item.menuItemId)}
+          onCancel={() => onCancel(item.menuItemId)}
         />
       ))}
     </View>
