@@ -3,7 +3,7 @@ import { Href, Redirect, Stack, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import Toast, { toastRef } from '@/common/ui/Toast';
-import '../global.css';
+import '../../global.css'
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '../../config/queryClient';
 
