@@ -1,7 +1,7 @@
 export type Item = {
   id: number,
   title: string,
-  price: string,
+  price: number,
   category: number,
   quantity?: number,
   addedAt?: number

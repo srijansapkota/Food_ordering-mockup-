@@ -1,5 +1,5 @@
-  import { zustandStorage } from '@/storage/storage';
-  import { Item, ItemsState } from '@/types/types.storage';
+  import { zustandStorage } from '@/common/storage/storage';
+  import { Item, ItemsState } from '@/common/types/types.storage';
   import { create } from 'zustand';
   import { createJSONStorage, persist } from 'zustand/middleware';
   
@@ -40,7 +40,7 @@
   }),
   
     {
-      name: 'Item-count',
+      name: 'cart-items',
     storage: createJSONStorage(() => zustandStorage),
   }));
   
