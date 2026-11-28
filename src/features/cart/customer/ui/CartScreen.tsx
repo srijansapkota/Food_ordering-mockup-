@@ -1,14 +1,13 @@
-import useItemsStore from "@/store/useItemsStore";
 import { FlatList, Image, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { handleCartItems } from "@/hooks/handleCartItems";
-import { getMenuImageUrl } from "@/lib/cloudinary";
-import { CartListHeader } from "@/components/ListHeader/CartListHeader";
-import { ProfileRequiredModal } from "@/components/EditProfile/ProfileRequiredModal";
+import { getMenuImageUrl } from "@/common/api/cloudinary";
+import { ProfileRequiredModal } from "@/common/ui/ProfileRequiredModal";
+import { useCartScreen } from "@/features/cart/customer/hooks/useCartScreen";
+import { CartListHeader } from "@/features/cart/customer/ui/CartListHeader";
 
 export default function CartScreen() {
-  const items = useItemsStore((state) => state.items);
   const {
+    items,
     totalItems,
     handleSubstraction,
     handleAddition,
@@ -16,25 +15,25 @@ export default function CartScreen() {
     isSubmitting,
     showProfileRequiredModal,
     closeProfileRequiredModal,
-  } = handleCartItems();
+  } = useCartScreen();
 
   return (
     <SafeAreaView className="flex-1">
       <FlatList
         className="flex-1"
         extraData={items}
-        ListHeaderComponent=<CartListHeader />
+        ListHeaderComponent={<CartListHeader />}
         data={items}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
           <View className="mx-5 mb-4 p-4 bg-gray-50 rounded-2xl border border-[#895100] flex-row items-center">
             <View className="w-14 h-14 bg-orange-50 rounded-xl items-center justify-center">
-              <Image source={{uri: getMenuImageUrl(item.image)}} className="w-full h-full" resizeMode="cover" />
+              <Image source={{ uri: getMenuImageUrl(item.image) }} className="w-full h-full" resizeMode="cover" />
             </View>
             <View className="flex-1 ml-3 p-4">
               <Text className="text-sm font-bold text-gray-900">{item.title}</Text>
               <Text className="text-sm font-bold text-[#895100]">
-                {item.price} {(item?.quantity ?? 1) > 1 ? `x ${item.quantity}` : ""}
+                {item.price} {(item.quantity ?? 1) > 1 ? `x ${item.quantity}` : ""}
               </Text>
             </View>
             <View className="items-center gap-2">
