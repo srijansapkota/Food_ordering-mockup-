@@ -5,13 +5,14 @@ import { User } from '@/common/types/types.userState';
 
 type Credentials = { email: string; password: string };
 
-function useAuthRequest(path: string) {
+
+export function useLogin() {
   const queryClient = useQueryClient();
   const setUser = useAuthStore((state) => state.setUser);
 
   return useMutation({
     mutationFn: async (credentials: Credentials) => {
-      const response = await apiClient.post<User>(path, credentials);
+      const response = await apiClient.post<User>('/auth/login', credentials);
       return response.data;
     },
     onSuccess: (user) => {
@@ -21,5 +22,18 @@ function useAuthRequest(path: string) {
   });
 }
 
-export const useLogin = () => useAuthRequest('/auth/login');
-export const useSignup = () => useAuthRequest('/auth/signup');
+export function useSignup() {
+  const queryClient = useQueryClient();
+  const setUser = useAuthStore((state) => state.setUser);
+
+  return useMutation({
+    mutationFn: async (credentials: Credentials) => {
+      const response = await apiClient.post<User>('/auth/signup', credentials);
+      return response.data;
+    },
+    onSuccess: (user) => {
+      queryClient.clear();
+      setUser(user);
+    },
+  });
+}
