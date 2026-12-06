@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import useAuthStore from '@/common/storage/useAuthStore';
 import useItemsStore from '@/common/storage/useItemsStore';
-import { apiClient } from './client';
+import { postLogout } from './postLogout';
 
 export const useLogout = () => {
   const queryClient = useQueryClient();
@@ -10,12 +10,13 @@ export const useLogout = () => {
 
   return async () => {
     try {
-      await apiClient.post('/auth/logout');
-    } catch {
-      
+      await postLogout();
+    } catch (error) {
+      console.warn('Logout request failed', error);
+    } finally {
+      queryClient.clear();
+      resetItems();
+      clearSession();
     }
-    queryClient.clear();
-    resetItems();
-    clearSession();
   };
 };

@@ -1,38 +1,26 @@
-import { getErrorMessage } from '@/common/api/getErrorMessage';
-import { useSignup } from '@/features/auth/hooks/useAuth';
 import { ArrowRight, Eye, Lock, Mail, User } from 'lucide-react-native';
 import { useState } from 'react';
-import { Image, Pressable, Text, TextInput, ToastAndroid, TouchableOpacity, View } from 'react-native';
+import { Image, Pressable, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 
-export const Signup = () => {
-  const [data, setData] = useState({
-    email: '',
-    password: '',
-  });
-  const signup = useSignup();
-  const isLoading = signup.isPending;
+type SignupProps = {
+  email: string;
+  setEmail: (email: string) => void;
+  password: string;
+  setPassword: (password: string) => void;
+  onSignup: () => void;
+  loading: boolean;
+};
 
-  const handleChange = (name: string, value: string) => {
-    setData({ ...data, [name]: value });
-  };
-
-  const clientSignUp = () => {
-    if (!data.email || !data.password) {
-      ToastAndroid.show('Please fill in all fields', ToastAndroid.SHORT);
-      return;
-    }
-    signup.mutate(
-      { email: data.email.trim(), password: data.password },
-      {
-        onSuccess: () => ToastAndroid.show('Account created!', ToastAndroid.SHORT),
-        onError: (error) =>
-          ToastAndroid.show(getErrorMessage(error, 'Signup failed. Please try again.'), ToastAndroid.LONG),
-      },
-    );
-  };
-
+export default function Signup({
+  email,
+  setEmail,
+  password,
+  setPassword,
+  onSignup,
+  loading,
+}: SignupProps) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -80,8 +68,8 @@ export const Signup = () => {
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
-              value={data.email}
-              onChangeText={(text) => handleChange('email', text)}
+              value={email}
+              onChangeText={setEmail}
             />
           </View>
         </View>
@@ -107,8 +95,8 @@ export const Signup = () => {
               secureTextEntry={!showPassword}
               autoCapitalize="none"
               autoCorrect={false}
-              value={data.password}
-              onChangeText={(text) => handleChange('password', text)}
+              value={password}
+              onChangeText={setPassword}
             />
             <TouchableOpacity hitSlop={8} onPress={() => setShowPassword(!showPassword)}>
               <Eye size={18} color="#B5ADA3" />
@@ -121,7 +109,7 @@ export const Signup = () => {
       <View className="px-5 pt-7">
         <Pressable
           className={`flex-row items-center justify-center bg-[#EF8A1F] rounded-full h-14 gap-2 ${
-            isLoading ? 'opacity-70' : ''
+            loading ? 'opacity-70' : ''
           }`}
           style={{
             shadowColor: '#EF8A1F',
@@ -130,11 +118,11 @@ export const Signup = () => {
             shadowRadius: 12,
             elevation: 6,
           }}
-          onPress={clientSignUp}
-          disabled={isLoading}
+          onPress={onSignup}
+          disabled={loading}
         >
           <Text className="text-white text-base font-bold tracking-wide">
-            {isLoading ? 'Creating account...' : 'Create Account'}
+            {loading ? 'Creating account...' : 'Create Account'}
           </Text>
           <ArrowRight size={18} color="#FFFFFF" />
         </Pressable>
@@ -148,4 +136,4 @@ export const Signup = () => {
       </View>
     </SafeAreaView>
   );
-};
+}

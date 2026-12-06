@@ -21,11 +21,10 @@ export const CartListHeader = () => {
           Track and manage your cart here.
         </Text>
       </View>
-      <View className="px-5 pt-1 pb-4 flex flex-row justify-between items-center">
+      <View className="px-5 pt-1 pb-4">
         <Text className="text-2xl font-medium text-gray-900 leading-tight">
           Cart details
         </Text>
-        <Text className="text-lg mt-1 text-[#895100]">View all</Text>
       </View>
       <Text className="px-5 py-1 mb-1 text-sm font-bold">
         Cart items would be <Text className="text-red-800">deleted</Text> after <Text className="text-red-800">30 mins.</Text>

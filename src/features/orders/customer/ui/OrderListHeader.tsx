@@ -21,11 +21,10 @@ export const OrderListHeader = () => {
           Track and manage your orders here.
         </Text>
       </View>
-      <View className="px-5 pt-1 pb-4 flex flex-row justify-between items-center">
+      <View className="px-5 pt-1 pb-4">
         <Text className="text-2xl font-medium text-gray-900 leading-tight">
           Order History
         </Text>
-        <Text className="text-lg mt-1 text-[#895100]">View all</Text>
       </View>
     </View>
   );

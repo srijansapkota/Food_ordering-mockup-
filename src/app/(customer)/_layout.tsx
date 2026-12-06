@@ -4,8 +4,12 @@ import useItemsStore from "@/common/storage/useItemsStore";
 import { Text, View } from 'react-native';
 import { useCallback, useMemo } from 'react';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
+import { usePushTokenRegistration } from '@/features/notification/hooks/usePushTokenRegistration';
+import { useNotificationEvents } from '@/features/notification/hooks/useNotificationEvents';
 
 export default function TabsLayout() {
+  usePushTokenRegistration();
+  useNotificationEvents();
   const items = useItemsStore((state) => state.items);
   const totalItems = useMemo(
     () => items.reduce((sum, item) => sum + (item.quantity ?? 0), 0),

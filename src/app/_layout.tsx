@@ -6,12 +6,14 @@ import Toast, { toastRef } from '@/common/ui/Toast';
 import '../../global.css'
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '../../config/queryClient';
+import { useReleaseStoredPushToken } from '@/features/notification/hooks/useReleaseStoredPushToken';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const user = useAuthStore((state) => state.user);
   const segments = useSegments();
+  useReleaseStoredPushToken();
 
   useEffect(() => {
     SplashScreen.hideAsync();

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Text, View, Pressable, ScrollView, Image, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { User } from "lucide-react-native";
@@ -7,13 +6,14 @@ import { useMyProfile } from "@/common/api/useMyProfile";
 import { useLogout } from "@/common/api/useLogout";
 import { useOrderStatusCounts } from "@/features/customer/hooks/useOrderStatusCounts";
 import { useEditProfile } from "@/features/customer/hooks/useEditProfile";
+import { useNotificationPreference } from "@/features/customer/hooks/useNotificationPreference";
 import { EditProfileButton } from "@/features/customer/ui/EditProfileButton";
 import { EditProfileModal } from "@/features/customer/ui/EditProfileModal";
 
 
 
 const ProfileScreen = () => {
-  const [notificationsOn, setNotificationsOn] = useState(true);
+  const notificationPreference = useNotificationPreference();
   const { data: profile, isPending } = useMyProfile();
   const { delivered, pending, cancelled } = useOrderStatusCounts();
   const editProfile = useEditProfile(profile ?? { name: null, address: null, phoneno: null });
@@ -118,18 +118,20 @@ const ProfileScreen = () => {
             <Text className="text-sm font-medium text-gray-900">Notification preference</Text>
             <View className="flex-row bg-white rounded-full border border-[#895100] overflow-hidden">
               <Pressable
-                onPress={() => setNotificationsOn(true)}
-                className={`px-4 py-1.5 ${notificationsOn ? "bg-[#895100]" : ""}`}
+                onPress={notificationPreference.turnOn}
+                disabled={notificationPreference.isUpdating}
+                className={`px-4 py-1.5 ${notificationPreference.isEnabled ? "bg-[#895100]" : ""}`}
               >
-                <Text className={`text-xs font-bold ${notificationsOn ? "text-white" : "text-[#895100]"}`}>
+                <Text className={`text-xs font-bold ${notificationPreference.isEnabled ? "text-white" : "text-[#895100]"}`}>
                   On
                 </Text>
               </Pressable>
               <Pressable
-                onPress={() => setNotificationsOn(false)}
-                className={`px-4 py-1.5 ${!notificationsOn ? "bg-[#895100]" : ""}`}
+                onPress={notificationPreference.turnOff}
+                disabled={notificationPreference.isUpdating}
+                className={`px-4 py-1.5 ${!notificationPreference.isEnabled ? "bg-[#895100]" : ""}`}
               >
-                <Text className={`text-xs font-bold ${!notificationsOn ? "text-white" : "text-[#895100]"}`}>
+                <Text className={`text-xs font-bold ${!notificationPreference.isEnabled ? "text-white" : "text-[#895100]"}`}>
                   Off
                 </Text>
               </Pressable>

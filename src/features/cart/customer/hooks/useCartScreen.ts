@@ -1,10 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { apiClient } from '@/common/api/client';
+import { MY_ORDERS_QUERY_KEY } from '@/common/api/queryKeys';
 import { getErrorMessage } from '@/common/api/getErrorMessage';
 import { useMyProfile } from '@/common/api/useMyProfile';
 import useItemsStore from '@/common/storage/useItemsStore';
 import { Item } from '@/common/types/types.storage';
+import { calculateTotal } from '@/common/ui/price';
 import { showToast } from '@/common/ui/Toast';
 
 export const useCartScreen = () => {
@@ -20,7 +22,7 @@ export const useCartScreen = () => {
         items: items.map((item) => ({ menuItemId: item.id, quantity: item.quantity ?? 1 })),
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['my-orders'] });
+      queryClient.invalidateQueries({ queryKey: MY_ORDERS_QUERY_KEY });
       resetItems();
       showToast('Order placed successfully');
     },
@@ -29,6 +31,7 @@ export const useCartScreen = () => {
 
   const isSubmitting = isCheckingProfile || placeOrder.isPending;
   const totalItems = items.reduce((sum, item) => sum + (item.quantity ?? 0), 0);
+  const cartTotal = calculateTotal(items);
 
   const handleSubstraction = (id: number) => {
     reduceItem(id);
@@ -67,6 +70,7 @@ export const useCartScreen = () => {
 
   return {
     totalItems,
+    cartTotal,
     handleSubstraction,
     handleAddition,
     handleCheckout,
