@@ -1,6 +1,7 @@
 import { FlatList, Image, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getMenuImageUrl } from "@/common/api/cloudinary";
+import { formatPrice } from "@/common/ui/price";
 import { ProfileRequiredModal } from "@/common/ui/ProfileRequiredModal";
 import { useCartScreen } from "@/features/cart/customer/hooks/useCartScreen";
 import { CartListHeader } from "@/features/cart/customer/ui/CartListHeader";
@@ -9,6 +10,7 @@ export default function CartScreen() {
   const {
     items,
     totalItems,
+    cartTotal,
     handleSubstraction,
     handleAddition,
     handleCheckout,
@@ -33,7 +35,7 @@ export default function CartScreen() {
             <View className="flex-1 ml-3 p-4">
               <Text className="text-sm font-bold text-gray-900">{item.title}</Text>
               <Text className="text-sm font-bold text-[#895100]">
-                {item.price} {(item.quantity ?? 1) > 1 ? `x ${item.quantity}` : ""}
+                {formatPrice(item.price)} {(item.quantity ?? 1) > 1 ? `x ${item.quantity}` : ""}
               </Text>
             </View>
             <View className="items-center gap-2">
@@ -58,6 +60,10 @@ export default function CartScreen() {
 
       {totalItems > 0 && (
         <View className="px-5 py-4">
+          <View className="flex-row justify-between mb-3">
+            <Text className="text-base font-bold text-gray-900">Total</Text>
+            <Text className="text-base font-bold text-[#895100]">{formatPrice(cartTotal)}</Text>
+          </View>
           <Pressable
             className="items-center justify-center rounded-full py-4 px-8 bg-[#FF9F1C]"
             style={{ opacity: isSubmitting ? 0.6 : 1 }}

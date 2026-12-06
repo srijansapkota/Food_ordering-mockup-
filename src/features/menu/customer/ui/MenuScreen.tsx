@@ -6,6 +6,7 @@ import { useIndexMenu } from "@/features/menu/customer/hooks/useIndexMenu";
 import { IndexListHeader } from "@/features/menu/customer/ui/IndexListHeader";
 import { showToast } from "@/common/ui/Toast";
 import { getMenuImageUrl } from "@/common/api/cloudinary";
+import { formatPrice } from "@/common/ui/price";
 
 export default function App() {
   const { addItem } = useItemsStore();
@@ -14,7 +15,7 @@ export default function App() {
   if (loading) {
     return (
       <SafeAreaView className="flex justify-center h-screen">
-        <ActivityIndicator size="small" color="00ff00" />
+        <ActivityIndicator size="small" color="#895100" />
       </SafeAreaView>
 )};
 return (
@@ -56,7 +57,7 @@ return (
                 <Text className="text-sm font-bold text-gray-900">{item.title}</Text>
               </View>
               <View className="items-end gap-2">
-                <Text className="text-sm font-bold text-[#895100]">{item.price}</Text>
+                <Text className="text-sm font-bold text-[#895100]">{formatPrice(item.price)}</Text>
                 <Pressable
                   className="bg-[#895100] w-8 h-8 rounded-full items-center justify-center"
                   onPress={handleAddition}

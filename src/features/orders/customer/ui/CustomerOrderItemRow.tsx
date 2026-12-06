@@ -1,5 +1,6 @@
 import { getMenuImageUrl } from '@/common/api/cloudinary';
 import { ItemStatus, OrderItem } from '@/common/types/types.order';
+import { formatPrice } from '@/common/ui/price';
 import { Image, Text, View } from 'react-native';
 
 const STATUS_STYLES: Record<ItemStatus, { bg: string; text: string; label: string }> = {
@@ -28,7 +29,7 @@ export function CustomerOrderItemRow({ item }: { item: OrderItem }) {
       <View className={`self-start mt-1 px-2 py-0.5 rounded-full ${statusStyle.bg}`}>
         <Text className={`text-[11px] font-semibold ${statusStyle.text}`}>{statusStyle.label}</Text>
       </View>
-      <Text className="text-sm font-bold text-[#895100] ml-2">Rs. {item.price}</Text>
+      <Text className="text-sm font-bold text-[#895100] ml-2">{formatPrice(item.price)}</Text>
     </View>
   );
 }
