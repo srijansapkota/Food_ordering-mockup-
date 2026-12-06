@@ -1,46 +1,27 @@
-import { savePushToken } from '@/common/api/pushToken';
-import Constants from 'expo-constants';
-import * as Device from 'expo-device';
-import * as Notifications from 'expo-notifications';
+import { PushPermissionDeniedError, registerPushToken } from '@/common/api/pushRegistration';
+import useAuthStore from '@/common/storage/useAuthStore';
+import useNotificationPreferenceStore from '@/common/storage/useNotificationPreferenceStore';
+import { showToast } from '@/common/ui/Toast';
 import { useEffect } from 'react';
-import { Platform } from 'react-native';
 
-
-const ANDROID_CHANNEL_ID = 'default';
-const ANDROID_CHANNEL_NAME = 'Order updates';
-
-async function createAndroidChannel() {
-  if (Platform.OS !== 'android') return;
-  await Notifications.setNotificationChannelAsync(ANDROID_CHANNEL_ID, {
-    name: ANDROID_CHANNEL_NAME,
-    importance: Notifications.AndroidImportance.MAX,
-  });
-}
-
-async function isPermissionGranted() {
-  const current = await Notifications.getPermissionsAsync();
-  if (current.granted) return true;
-  const requested = await Notifications.requestPermissionsAsync();
-  return requested.granted;
-}
-
-async function fetchExpoPushToken() {
-  const projectId = Constants.expoConfig?.extra?.eas?.projectId;
-  if (!projectId) throw new Error('Missing extra.eas.projectId in app.json');
-  const { data: pushToken } = await Notifications.getExpoPushTokenAsync({ projectId });
-  return pushToken;
-}
-
-async function registerPushToken() {
-  if (!Device.isDevice) return;
-  await createAndroidChannel();
-  if (!(await isPermissionGranted())) return;
-  const pushToken = await fetchExpoPushToken();
-  await savePushToken(pushToken);
-}
+const PERMISSION_DENIED_MESSAGE = 'Allow notifications in your phone settings to get order updates';
 
 export function usePushTokenRegistration() {
+  const userId = useAuthStore((state) => state.user?.userId);
+  const isDisabled = useNotificationPreferenceStore(
+    (state) => userId !== undefined && state.disabledUserIds.includes(userId),
+  );
+  const disableFor = useNotificationPreferenceStore((state) => state.disableFor);
+
   useEffect(() => {
-    registerPushToken().catch((error) => console.warn('Push registration failed', error));
-  }, []);
+    if (!userId || isDisabled) return;
+    registerPushToken().catch((error) => {
+      if (error instanceof PushPermissionDeniedError) {
+        disableFor(userId);
+        showToast(PERMISSION_DENIED_MESSAGE);
+        return;
+      }
+      console.warn('Push registration failed', error);
+    });
+  }, [userId, isDisabled, disableFor]);
 }

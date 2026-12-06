@@ -1,14 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import useAuthStore from '@/common/storage/useAuthStore';
 import useItemsStore from '@/common/storage/useItemsStore';
-import { apiClient } from './client';
-import { removePushToken } from './pushToken';
-
-async function runIgnoringErrors(request: () => Promise<unknown>) {
-  try {
-    await request();
-  } catch {}
-}
+import { postLogout } from './postLogout';
 
 export const useLogout = () => {
   const queryClient = useQueryClient();
@@ -16,10 +9,14 @@ export const useLogout = () => {
   const resetItems = useItemsStore((state) => state.resetItems);
 
   return async () => {
-    await runIgnoringErrors(removePushToken);
-    await runIgnoringErrors(() => apiClient.post('/auth/logout'));
-    queryClient.clear();
-    resetItems();
-    clearSession();
+    try {
+      await postLogout();
+    } catch (error) {
+      console.warn('Logout request failed', error);
+    } finally {
+      queryClient.clear();
+      resetItems();
+      clearSession();
+    }
   };
 };
