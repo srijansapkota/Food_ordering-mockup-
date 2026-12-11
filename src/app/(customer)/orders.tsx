@@ -1,3 +1,3 @@
-import OrdersScreen from '@/features/orders/customer/ui/OrdersScreen';
+import OrdersScreen from '@/features/customer/orders/ui/OrdersScreen';
 
 export default OrdersScreen;

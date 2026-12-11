@@ -1,3 +1,3 @@
-import AdminOrderHistoryScreen from '@/features/orders/admin/ui/AdminOrderHistoryScreen';
+import AdminOrderHistoryScreen from '@/features/admin/history/ui/AdminOrderHistoryScreen';
 
 export default AdminOrderHistoryScreen;

@@ -1,3 +1,3 @@
-import CartScreen from '@/features/cart/customer/ui/CartScreen';
+import CartScreen from '@/features/customer/cart/ui/CartScreen';
 
 export default CartScreen;

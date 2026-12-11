@@ -44,7 +44,7 @@ export const Signup = () => {
             className="w-8 h-8"
             resizeMode="contain"
           />
-          <Text className="text-xl font-bold text-[#7C4A12] tracking-tight">QuickBites</Text>
+          <Text className="text-xl font-bold text-[#7C4A12] tracking-tight">Food Ordering(Mockup)</Text>
         </View>
         <View className="w-9 h-9 rounded-full bg-[#FBE8D3] items-center justify-center">
           <User size={18} color="#C17A2E" />

@@ -32,7 +32,7 @@ export default function LogIn({
             className="w-7 h-7"
             resizeMode="contain"
           />
-          <Text className="text-xl font-bold text-[#895100] tracking-tight">QuickBites</Text>
+          <Text className="text-xl font-bold text-[#895100] tracking-tight">Food Ordering(Mockup)</Text>
         </View>
       </View>
 

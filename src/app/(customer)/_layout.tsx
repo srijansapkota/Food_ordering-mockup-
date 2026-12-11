@@ -24,7 +24,7 @@ export default function TabsLayout() {
         <KeyboardProvider>
     <Tabs screenOptions={{ tabBarActiveTintColor: '#895100' }}>
       <Tabs.Screen
-        name="index"
+        name="menu"
         options={{
           headerShown: false,
           title: 'Home',

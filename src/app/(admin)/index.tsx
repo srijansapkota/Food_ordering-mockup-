@@ -1,3 +1,3 @@
-import AdminOrdersScreen from '@/features/orders/admin/ui/AdminOrdersScreen';
+import AdminOrdersScreen from '@/features/admin/index/ui/AdminOrdersScreen';
 
 export default AdminOrdersScreen;
