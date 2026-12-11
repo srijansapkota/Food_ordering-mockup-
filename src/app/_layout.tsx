@@ -3,7 +3,7 @@ import { Href, Redirect, Stack, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import Toast, { toastRef } from '@/common/ui/Toast';
-import '../../global.css'
+import "../../global.css"
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '../../config/queryClient';
 
@@ -23,9 +23,9 @@ export default function RootLayout() {
   const inAdminGroup = segments[0] === '(admin)';
 
   if (!isLoggedIn && !inAuthGroup) return <Redirect href="/(auth)/login" />;
-  if (isLoggedIn && inAuthGroup) return <Redirect href={(isAdmin ? '/(admin)' : '/(customer)') as Href} />;
+  if (isLoggedIn && inAuthGroup) return <Redirect href={(isAdmin ? '/(admin)' : '/(customer)/menu') as Href} />;
   if (isLoggedIn && isAdmin && !inAdminGroup) return <Redirect href="/(admin)" />;
-  if (isLoggedIn && !isAdmin && inAdminGroup) return <Redirect href={'/(customer)' as Href} />;
+  if (isLoggedIn && !isAdmin && inAdminGroup) return <Redirect href={'/(customer)/menu' as Href} />;
 
   return (
     <QueryClientProvider client={queryClient}>

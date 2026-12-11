@@ -5,7 +5,7 @@ import { History, Home } from 'lucide-react-native';
 export default function AdminLayout() {
   const user = useAuthStore((state) => state.user);
   if (user?.role !== 'admin') {
-    return <Redirect href={'/(customer)' as Href} />;
+    return <Redirect href={'/(customer)/menu' as Href} />;
   }
 
   return (
